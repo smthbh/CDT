@@ -55,7 +55,7 @@
             this.ClientSize = new System.Drawing.Size(639, 629);
             this.Controls.Add(this.textBox1);
             this.Name = "Form3";
-            this.Text = "Инструкция по подключению";
+            this.Text = "Connection Instructions";
             this.ResumeLayout(false);
             this.PerformLayout();
 

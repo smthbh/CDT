@@ -8,7 +8,7 @@ namespace CDT
     static class Program
     {
         /// <summary>
-        /// Главная точка входа для приложения.
+        /// Main entry point for the application.
         /// </summary>
         [STAThread]
         static void Main()

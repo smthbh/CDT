@@ -118,51 +118,51 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="textBox1.Text" xml:space="preserve">
-    <value>	Инструкция по установке связи с автомобилями Крайслер до 95 года. 
-С бензиновым впрыском на базе модуля SBEC, через SCI (Serial Communication Interface).
+    <value>	Instructions for setting up communication with Chrysler cars up to 1995. 
+With gasoline fuel injection based on the SBEC module, via SCI (Serial Communication Interface).
 		
-								by Poul Sirius (Паштет)
+								by Poul Sirius (Poisson)
 
-Железо.
-В большинстве случаев современные ноутбуки, нетбуки и лэптопы имеют только USB порты для подключения внешних устройств. По этому мы будем использовать универсальный USB чип фирмы FTDI модели FT232RL для подключения к нашему SBEC (YJ, XJ, ZJ). 
+Hardware.
+In most cases, modern laptops, netbooks and notebooks have only USB ports for connecting external devices. Therefore we will use a universal USB chip from FTDI, model FT232RL, to connect to our SBEC (YJ, XJ, ZJ). 
 
-Подойдет адаптер любого производителя и исполнения. Главное условие — чип FT232RL во главе. Можно заказать чип отдельно и самому распаять его на макетку. Схемы и печатки есть на нашем форуме в моей (смею обнаглеть) теме.
+An adapter from any manufacturer and in any form will work. The main condition is that it has an FT232RL chip. You can order the chip separately and solder it onto a breadboard yourself. Schematics and PCB layouts are available on our forum in my (I dare to be bold) thread.
 
 
-Подключение.
-Как только вы получите долгожданный шнурок из Китая, вам понадобится его правильно подключить к машине. Об этом и пойдет рассказ ниже. 
-Чтобы было удобно часто подключаться можно купить или изготовить разъём для вашего диагностического кабеля. Если лень, то можно просто обжать три наконечника типа «папа».
-На автомобиле Jeep разъём диагностики находится в 10-20 см от самого SBEC прямо на жгуте проводов и защелкнут в защитную заглушку.
-Нам понадобяться три вывода из адаптера на базе FTDI. Это RX, TX и GND.
-Подключите их следующим образом:
-Адаптер TX (обычно оранжевый) → Машина RX (обратитесь к схемам Крайслера)
-Адаптер RX (обычно Желтый) → Машина TX (обратитесь к схемам Крайслера)
-Адаптер GND (обычно черный) → Машина GND (обратитесь к схемам Крайслера)
-На этом процедура подключения закончена.
+Connection.
+As soon as you receive the long-awaited cable from China, you will need to connect it to the car correctly. This is what the following instructions are about. 
+To make it convenient to connect frequently, you can buy or make a connector for your diagnostic cable. If you are lazy, you can simply crimp three "male" terminals.
+On the Jeep, the diagnostic connector is located 10-20 cm from the SBEC itself, right on the wiring harness, and snapped into a protective cap.
+We will need three pins from the FTDI-based adapter. These are RX, TX and GND.
+Connect them as follows:
+Adapter TX (usually orange) → Car RX (refer to the Chrysler schematics)
+Adapter RX (usually yellow) → Car TX (refer to the Chrysler schematics)
+Adapter GND (usually black) → Car GND (refer to the Chrysler schematics)
+This completes the connection procedure.
 
-Программная часть.
-Адаптеры на базе FTDI очень гибкие в настройке и требуют некоторой подготовки для успешной работы в различных схемах. В нашем случае это SCI порт микроконтроллера Motorola. Следовательно нужно инвертировать сигналы RX-TX. Еще можно уменьшить таймауты, что ускорит работу порта.
-Вам потребуется скачать драйвера для вашего адаптера и утилиту FT_PROG с сайта FTDI.
-Так же вам может помочь программа FTDIclean в случае если необходимо удалить старые драйвера. Помните что это ядерная штука и её следует использовать в крайнем случае. (мне не приходилось). 
-Драйвера: http://www.ftdichip.com/Drivers/VCP.htm
-Скачайте последнюю версию с пометкой VCP подходящую к вашей операционной системе. 
+Software part.
+FTDI-based adapters are very flexible in configuration and require some preparation to work successfully in various setups. In our case, this is the SCI port of the Motorola microcontroller. Therefore, the RX-TX signals need to be inverted. You can also reduce the timeouts, which will speed up the port.
+You will need to download the drivers for your adapter and the FT_PROG utility from the FTDI website.
+The FTDIclean program may also help you if you need to remove old drivers. Remember that this is an extreme tool and should be used only as a last resort. (I have never had to use it). 
+Drivers: http://www.ftdichip.com/Drivers/VCP.htm
+Download the latest version marked VCP that is suitable for your operating system. 
 
 FT_PROG: http://www.ftdichip.com/Support/Utilities.htm#FT_Prog
 
 FT_CLEAN: http://www.ftdichip.com/Resources/Utilities/FTClean.zip
 
-Установка драйверов.
-На этой стадии ваш адаптер должен быть отключен от машины и от компа. Были случаи когда адаптер вставленный в USB и в машину с выключенным зажиганием сильно нагревался. Избегайте таких режимов.
-Если вы скачали драйвера как .exe файл, то просто запустите его. Если скачали архив, то распакуйте и установите дрова. После этого вставьте адаптер в USB порт. Должен раздаться виндовый звук (тынь-тынь) и винда сама установит новое устройство.
+Installing the drivers.
+At this stage, your adapter should be disconnected from both the car and the computer. There have been cases where an adapter plugged into both USB and the car with the ignition off got very hot. Avoid such modes.
+If you downloaded the drivers as an .exe file, just run it. If you downloaded an archive, extract it and install the drivers. After that, plug the adapter into a USB port. You should hear the Windows sound (ding-dong) and Windows will install the new device itself.
 
-Настройка адаптера с помощью FT_PROG.
-Теперь, когда устройство подключено и драйвера установлены без ошибок, мы можем приступить к настройке адаптера для работы с нашей машиной. Обязательно проследите чтобы в данный момент к компу был подключен только один адаптер такого типа. Запустите приложение FT_PROG. В меню devices выберите Scan and Parse (или просто F5). Если все прошло хорошо, то вы увидите что поля приложения наполнились смыслом. :) В левой части окна разверните секцию Hardware Specific. В ней выберите пункт Invert RS232 Signals. В правой части окна поставьте галочки напротив пунктов Invert TXD и Invert RXD. Теперь можно приступать к записи настроек в адаптер (прошивке или программированию). Нажмите на значёк молнии в верхней панели кнопок. Если в появившемся окне вы видите только одно устройство для прошивки, то смело нажимайте кнопку Program. Если всё прошло хорошо, то в нижней части окна появится надпись Finished Programming. Адаптер готов.
+Configuring the adapter with FT_PROG.
+Now that the device is connected and the drivers are installed without errors, we can proceed to configure the adapter to work with our car. Make sure that only one adapter of this type is connected to the computer at the moment. Launch the FT_PROG application. In the devices menu, select Scan and Parse (or just F5). If everything went well, you will see that the fields of the application are filled with meaningful data. :) In the left part of the window, expand the Hardware Specific section. In it, select Invert RS232 Signals. In the right part of the window, check the boxes next to Invert TXD and Invert RXD. Now we can proceed to writing the settings to the adapter (flashing or programming). Click the lightning bolt icon in the top button panel. If the window that appears shows only one device to flash, go ahead and click the Program button. If everything went well, the message Finished Programming will appear at the bottom of the window. The adapter is ready.
 
-Уменьшение таймаутов для ускорения.
-Откройте менеджер устройств. Разверните секцию COM и LPT портов. Выберите порт нашего USB to serial converter. Откройте свойства. Выберите вкладку Port Settings. Нажмите кнопку Advanced. Установите значение Latency Timer равным единице. Запомните номер COM порта. Нажмите на всех открытых окнах OK и закройте менеджер. С этим закончили.
+Reducing timeouts for speed.
+Open the Device Manager. Expand the COM and LPT ports section. Select the port of our USB to serial converter. Open its properties. Select the Port Settings tab. Click the Advanced button. Set the Latency Timer value to one. Remember the COM port number. Click OK in all open windows and close the manager. That is done.
 
-Установка связи с машиной.
-Включите в машине зажигание. Подключите адаптер к машине и компу. Запустите приложение CDT. В меню Подключение выберите Настройки. Установите запомненный ранее номер компорта. Скорость оставьте без изменений (7812). Нажмите ОК. В меню подключение выберите пункт Установить связь. Если через 5-10 секунд поля программы заполнились данными, то у вас всё получилось! Удачи!
+Establishing communication with the car.
+Turn on the ignition in the car. Connect the adapter to the car and the computer. Launch the CDT application. In the Connection menu, select Settings. Enter the COM port number you noted earlier. Leave the speed unchanged (7812). Click OK. In the Connection menu, select Establish connection. If after 5-10 seconds the fields of the program are filled with data, then you have succeeded! Good luck!
 
                                                                          			     Poul Sirius 07.09.2016
       </value>
